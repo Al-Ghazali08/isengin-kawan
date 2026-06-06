@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tes Status Hubungan</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 550px;
+            margin: 40px auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #4a4a4a;
+        }
+        .deskripsi {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+        .checklist-item {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+        .checklist-item input {
+            margin-right: 12px;
+            margin-top: 3px;
+            cursor: pointer;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #hasil-box {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .normal {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .just-friend {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        #lirik-box {
+            margin-top: 15px;
+            font-style: italic;
+            color: #555;
+            font-weight: normal;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Cek Status Hubungan Kamu 🔍</h2>
+    <p class="deskripsi">Centang hal-hal yang kamu rasakan saat berinteraksi dengannya:</p>
+
+    <div id="quiz-form">
+        <div class="checklist-item"><input type="checkbox" class="ciri"><span>Jarang atau tidak pernah menghubungi duluan</span></div>
+        <div class="checklist-item"><input type="checkbox" class="ciri"><span>Balas pesan seadanya, tidak antusias</span></div>
+        <div class="checklist-item"><input type="checkbox" class="ciri"><span>Topik obrolan hanya hal umum, tidak personal</span></div>
+        <div class="checklist-item"><input type="checkbox" class="ciri"><span>Tidak pernah cerita hal pribadi atau curhat</span></div>
+        <div class="checklist-item"><input type="checkbox" class="ciri"><span>Hanya ketemu saat ada keperluan atau acara bareng</span></div>
+        <div class="checklist-item"><input type="checkbox" class="ciri"><span>Tidak berusaha meluangkan waktu khusus untukmu</span></div>
+        <div class="checklist-item"><input type="checkbox" class="ciri"><span>Mudah membatalkan rencana tanpa merasa bersalah</span></div>
+        <div class="checklist-item"><input type="checkbox" class="ciri"><span>Tidak ingat hal-hal kecil yang pernah kamu ceritakan</span></div>
+        <div class="checklist-item"><input type="checkbox" class="ciri"><span>Tidak ada kontak mata yang lebih dari biasa nyaman</span></div>
+        <div class="checklist-item"><input type="checkbox" class="ciri"><span>Memperkenalkanmu hanya sebagai "teman" ke semua orang</span></div>
+        <div class="checklist-item"><input type="checkbox" class="ciri"><span>Tidak cemburu sama sekali saat kamu dekat dengan orang lain</span></div>
+        <div class="checklist-item"><input type="checkbox" class="ciri"><span>Tidak pernah ada momen canggung atau chemistry romantis</span></div>
+        <div class="checklist-item"><input type="checkbox" class="ciri"><span>Membicarakan orang lain yang dia suka di depanmu</span></div>
+        <div class="checklist-item"><input type="checkbox" class="ciri"><span>Memperlakukanmu sama seperti teman-teman lainnya</span></div>
+        <div class="checklist-item"><input type="checkbox" class="ciri"><span>Tidak ada usaha untuk terlihat lebih baik di depanmu</span></div>
+
+        <button onclick="prosesHasil()">Cek Hasil Analisis</button>
+    </div>
+
+    <div id="hasil-box">
+        <div id="teks-hasil"></div>
+        <div id="lirik-box"></div>
+    </div>
+</div>
+
+<audio id="laguBieber" src="justin.mp3"></audio>
+
+<script>
+function prosesHasil() {
+    let checkboxes = document.querySelectorAll('.ciri');
+    let totalCentang = 0;
+    let lagu = document.getElementById('laguBieber');
+    let hasilBox = document.getElementById('hasil-box');
+    let teksHasil = document.getElementById('teks-hasil');
+    let lirikBox = document.getElementById('lirik-box');
+
+    checkboxes.forEach(function(item) {
+        if (item.checked) {
+            totalCentang++;
+        }
+    });
+
+    hasilBox.style.display = "block";
+    
+    if (totalCentang > 4) {
+        hasilBox.className = "just-friend";
+        teksHasil.innerHTML = "💔 Yang sabar ya, anda cmn just friend, cari yg lain aja, msh banyak kok.";
+        
+        lagu.currentTime = 0;
+        lagu.play().catch(function(e) {
+            console.log("Main audio butuh klik dari user dulu.");
+        });
+
+        mulaiLirik(lirikBox);
+    } else {
+        lagu.pause();
+        hasilBox.className = "normal";
+        teksHasil.innerHTML = "🎉 Selamat, tanda-tandanya hubungan kalian masih normal atau ada harapan!";
+        lirikBox.innerHTML = "";
+    }
+}
+
+function mulaiLirik(container) {
+    let daftarLirik = [
+        { teks: "🎵 Did you think", waktu: 0 },
+        { teks: "🎵 That I wouldn't see you out at the movies?", waktu: 2000 },
+        { teks: "🎵 What you doin' to me?", waktu: 5000 },
+        { teks: "🎵 You're takin' him where we used to go", waktu: 6500 },
+        { teks: "🎵 Now if you're tryna", waktu: 9000 },
+        { teks: "🎵 Break my heart", waktu: 11000 },
+        { teks: "🎵 It's working 'cause you know...", waktu: 12000 },
+        { teks: "🎵 (Musik Justin Bieber berlanjut meratapi nasibmu) 🎶", waktu: 16000 }
+    ];
+
+    container.innerHTML = daftarLirik[0].teks;
+
+    if (window.lirikTimers) {
+        window.lirikTimers.forEach(clearTimeout);
+    }
+    window.lirikTimers = [];
+
+    daftarLirik.forEach(function(item) {
+        let timer = setTimeout(function() {
+            if (!document.getElementById('laguBieber').paused) {
+                container.innerHTML = item.teks;
+            }
+        }, item.waktu);
+        window.lirikTimers.push(timer);
+    });
+}
+</script>
+
+</body>
+</html>
